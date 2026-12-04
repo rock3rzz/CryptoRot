@@ -1,46 +1,86 @@
-<p align="center">
-  <a href="https://cryptorot.tech">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/img/banner-dark.png">
-      <img alt="CryptoRot: find the RSA in your code before 2030" src="docs/img/banner-light.png" width="100%">
-    </picture>
-  </a>
-</p>
-
-<p align="center"><b>Find every RSA key, elliptic curve and broken hash in your Python, with the year each one has to go.</b></p>
+<a href="https://cryptorot.tech"><img src="docs/img/hero.svg" alt="CryptoRot: find the RSA in your code before 2030" width="100%"></a>
 
 <p align="center">
-  <a href="https://cryptorot.tech"><img alt="Try it" src="https://img.shields.io/badge/try_it-cryptorot.tech-ce461a?style=flat-square"></a>
-  <a href="https://cryptorot.tech/compare"><img alt="Benchmark" src="https://img.shields.io/badge/blind_test-CryptoRot_122_·_Bandit_24-1f6353?style=flat-square"></a>
-  <a href="#no-ai-in-the-scanner"><img alt="No AI" src="https://img.shields.io/badge/AI_in_the_scanner-0-14161a?style=flat-square"></a>
-  <a href="https://cryptorot.tech/nist-ir-8547"><img alt="NIST IR 8547" src="https://img.shields.io/badge/dated_against-NIST_IR_8547-966c1e?style=flat-square"></a>
-  <img alt="Python" src="https://img.shields.io/badge/python-supported-3776ab?style=flat-square">
-  <a href="https://github.com/cryptorot/cryptorot/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/cryptorot/cryptorot?style=flat-square&color=ce461a"></a>
+  <a href="https://cryptorot.tech"><b>Scan a repo</b></a> &nbsp;·&nbsp;
+  <a href="#add-it-to-every-pull-request">GitHub Action</a> &nbsp;·&nbsp;
+  <a href="#ask-claude">Claude</a> &nbsp;·&nbsp;
+  <a href="#the-benchmark">Benchmark</a> &nbsp;·&nbsp;
+  <a href="https://cryptorot.tech/how-it-works">How it works</a> &nbsp;·&nbsp;
+  <a href="CHANGELOG.md">Changelog</a>
 </p>
 
-<p align="center">
-  <a href="https://cryptorot.tech">Website</a> ·
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#benchmark">Benchmark</a> ·
-  <a href="https://cryptorot.tech/how-it-works">How it works</a> ·
-  <a href="CHANGELOG.md">Version history</a>
-</p>
+<br>
 
-<p align="center"><img src="docs/img/demo.gif" alt="CryptoRot scanning Python code: an MD5 hash built from 2 strings, a hardcoded key, ECB mode and an RSA key, each with a due date and a proof" width="100%"></p>
+<img src="docs/img/terminal.svg" alt="CryptoRot scanning examples/weak_crypto.py: 7 findings, 3 broken today, 1 standards deadline and 3 quantum-vulnerable, each with a due year and a proof" width="100%">
 
-## Why now
+<p align="center"><sub>That is the scan of <a href="examples/weak_crypto.py">examples/weak_crypto.py</a>, where the MD5 hash on line 13 is built from 2 strings so grep and pattern tools never see it.</sub></p>
 
-- **2 December 2026:** the NSA told national security systems to move to post-quantum cryptography immediately, after AI labs disclosed discoveries affecting some encryption in use. Amazon, Apple, Google, Microsoft, OpenAI and others backed it the next day. [What it says](https://cryptorot.tech/nsa-post-quantum-advisory)
-- **2030:** NIST deprecates RSA and elliptic curves. Federal high-value systems need post-quantum key exchange by 31 December 2030.
-- **2035:** NIST disallows them completely.
+<br>
 
-Every one of those plans starts with the same step: an inventory of where your code uses RSA, elliptic curves and old hashes. CryptoRot builds it for you.
+## 556 to 5
 
-## Quick start
+We ran CryptoRot, Bandit and Semgrep on 240 open-source Python projects, 42 million lines, and read every finding by hand.
 
-**In the browser.** Paste a GitHub link or some Python at [cryptorot.tech](https://cryptorot.tech). Nothing to install.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/proof-dark.svg">
+  <img src="docs/img/proof-light.svg" alt="556 RSA, elliptic curve and DSA keys found by CryptoRot against 5 for Bandit and 7 for Semgrep. On 40 held-out projects CryptoRot found 122 confirmed weak-crypto lines against 25 and 24, with 82% of its findings confirmed against 57% and 56%." width="100%">
+</picture>
 
-**On every pull request.** Add `.github/workflows/cryptorot.yml`:
+The last round was a blind test, with 40 projects picked after the rules were frozen. CryptoRot found 122 confirmed weak-crypto lines there, Semgrep 25 and Bandit 24, and neither of them caught a confirmed line that CryptoRot missed. Every project, commit and label, with the reason behind each one, is published at [cryptorot.tech/compare](https://cryptorot.tech/compare).
+
+<br>
+
+## The clock is already running
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/timeline-dark.svg">
+  <img src="docs/img/timeline-light.svg" alt="Timeline from 2026 to 2035: MD5, SHA-1 signatures, ECB and hardcoded keys are broken today, Google, Microsoft and Cloudflare target 2029, NIST deprecates RSA and elliptic curves in 2030 and disallows them after 2035" width="100%">
+</picture>
+
+On 2 December 2026 the NSA told national security systems to move to post-quantum cryptography immediately, and 8 of the largest tech companies backed the call the next day ([what it says](https://cryptorot.tech/nsa-post-quantum-advisory)). In 2019 breaking RSA-2048 was estimated to need 20 million qubits, and the latest estimate is 22,593. Every migration plan starts with the same job, a list of every place your code uses RSA, elliptic curves and old hashes, and CryptoRot writes that list for you.
+
+<br>
+
+## What it finds
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/table-dark.svg">
+  <img src="docs/img/table-light.svg" alt="16 algorithms CryptoRot dates: MD5, MD4, RC4, DES, Triple DES, ECB mode, keys in code and short keys are broken today. SHA-1, RSA, Diffie-Hellman, ECDH and X25519 are due in 2030. ECDSA, EdDSA and DSA are due in 2031." width="100%">
+</picture>
+
+It reads `hashlib`, `hmac`, `cryptography`, PyCryptodome, `rsa`, `python-ecdsa`, PyNaCl and `coincurve`, follows imports, aliases and strings built at runtime, and tells you when it could not resolve something so a gap never passes as clean code.
+
+<br>
+
+## How it works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/how-dark.svg">
+  <img src="docs/img/how-light.svg" alt="4 steps: read the code, follow every name back to its import, find what the call protects, then date it against the standard that retires it" width="100%">
+</picture>
+
+CryptoRot is a rule engine with 0 AI inside it. It parses your code, follows every name back to where it came from and checks the result against rules written from cited standards, so the same code always gets the same findings. Your code is never sent to an AI provider. Each finding comes with:
+
+| | |
+|:--|:--|
+| **A due year** | from the standard that sets it: NIST IR 8547, CNSA 2.0, SP 800-131A or the RFC that retired the algorithm |
+| **The fix for that use** | ML-KEM for key exchange, ML-DSA for signatures, AES-GCM for old ciphers, SHA-256 for old hashes |
+| **A proof** | a line number for every step from the import to the call |
+| **A way to check it** | what a false alarm looks like and how to mark one with `# cryptorot: ignore` |
+
+Export everything as a CycloneDX 1.6 CBOM, SARIF 2.1.0, JSON, CSV or an [OMB M-23-02 federal inventory](https://cryptorot.tech/federal).
+
+<br>
+
+## Start in 1 minute
+
+### Scan in the browser
+
+Paste a GitHub link or some Python at **[cryptorot.tech](https://cryptorot.tech)**. There is nothing to install.
+
+### Add it to every pull request
+
+Save this as `.github/workflows/cryptorot.yml`:
 
 ```yaml
 name: CryptoRot
@@ -55,75 +95,88 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: cryptorot/cryptorot@v1
+      - uses: rock3rzz/cryptorot@v1
 ```
 
-The pull request gets a comment listing any weak or quantum-vulnerable crypto it adds, and fails if there is some. Old debt elsewhere in the code is counted and never blocks a merge. Set `mode: sarif` to send every finding to the Security tab instead.
+The pull request gets a comment listing any weak or quantum-vulnerable crypto it adds and fails if it finds some. Old debt elsewhere in the code is counted without ever blocking a merge. Set `mode: sarif` to send every finding to the Security tab instead.
 
-**In Claude.** CryptoRot runs as an MCP server, so you can ask Claude to check a repository mid-conversation:
+### Ask Claude
+
+CryptoRot runs as an MCP server, so Claude can check a repository in the middle of a conversation:
 
 ```
 claude mcp add --transport http cryptorot https://api.cryptorot.tech/mcp
 ```
 
-## What it finds
+<br>
 
-| Finding | Examples | Due |
-|---|---|---|
-| Broken hashes and ciphers | MD5, MD4, RC4, DES, Triple DES, ECB mode | Today |
-| Hardcoded keys | A key or secret written in the source | Today |
-| Undersized keys | RSA under 2048 bits, curves under 224 bits | Today |
-| SHA-1 | Signatures, certificates, integrity checks | 2030 |
-| RSA | Key generation, loading, signing, encryption | 2030, gone by 2035 |
-| Elliptic curves and DSA | ECDSA, EdDSA, ECDH, X25519, DSA | 2030 to 2031, gone by 2035 |
-| Diffie-Hellman | Finite-field key exchange | 2030, gone by 2035 |
+## The benchmark
 
-It understands `hashlib`, `hmac`, `cryptography`, PyCryptodome, `rsa`, `python-ecdsa`, PyNaCl and `coincurve`, follows imports, aliases and strings built at runtime, and says so when it cannot resolve something instead of calling the code clean.
+| Round | Projects | CryptoRot confirmed | Precision | Bandit | Semgrep |
+|:--|--:|--:|--:|--:|--:|
+| 3 | 20 | 423 | 95% | 159 | 164 |
+| 4 | 100 | 407 | 87% | 163 | 171 |
+| 5 | 40 | 120 | 83% | 31 | 22 |
+| **6, blind** | **40** | **122** | **82%** | **24** | **25** |
 
-## Benchmark
+Bandit and Semgrep columns count confirmed lines each tool found. Rounds 1 and 2 used earlier versions of the engine and are on the [compare page](https://cryptorot.tech/compare) with the rest.
 
-<p align="center"><img src="docs/img/benchmark.png" alt="Blind test on 40 projects: CryptoRot 122 confirmed weak-crypto lines, Semgrep 25, Bandit 24" width="100%"></p>
-
-240 open-source projects, 42 million lines, every finding read and labelled. For the blind test we picked 40 projects after the rules were locked: CryptoRot found 122 confirmed weak-crypto lines, Bandit 24, Semgrep 25, and neither caught a single confirmed line CryptoRot missed. 82% of CryptoRot's findings were confirmed, against 56% and 57% for the other two. Across 200 projects CryptoRot found 556 RSA, elliptic curve and DSA keys. Bandit found 5. Semgrep found 7.
-
-Every project, commit, label and the reason for it is on [cryptorot.tech/compare](https://cryptorot.tech/compare).
-
-## No AI in the scanner
-
-CryptoRot is a rule engine. It parses your code and checks it against rules written from cited standards, so the same code always gets the same findings and every finding comes with the steps that produced it. A language model can invent a finding or skip one that is there without saying so, and in an audit or a regulated codebase you cannot afford either. Your code is never sent to an AI provider.
-
-## Every finding comes with
-
-- **A due year** from the standard that sets it: NIST IR 8547, CNSA 2.0, SP 800-131A or the RFC that retired the algorithm.
-- **The fix** for that use: ML-KEM for key exchange, ML-DSA for signatures, AES-GCM for old ciphers, SHA-256 for old hashes.
-- **A proof** with a line number for every step from the import to the call.
-- **How to check it,** what a false alarm looks like and how to mark one with `# cryptorot: ignore`.
-
-Export as a CycloneDX 1.6 CBOM, SARIF 2.1.0, JSON, CSV or an [OMB M-23-02 federal inventory](https://cryptorot.tech/federal).
+<br>
 
 ## FAQ
 
-**Is my code stored?** No. Pasted code and repositories are scanned in memory and deleted when the scan ends. GitHub links are read through the public archive, with no login or write access.
+<details>
+<summary><b>Is my code stored?</b></summary>
+<br>
+No. Pasted code and repositories are scanned in memory and deleted when the scan ends. GitHub links are read through the public archive, with no login and no write access.
+<br><br>
+</details>
 
-**Is it free?** Yes. 2 repository scans a day without an account and 5 with a free one. Pasted code does not count. Paid plans for teams are in development.
+<details>
+<summary><b>Is it free?</b></summary>
+<br>
+Yes. You get 2 repository scans a day without an account and 5 with a free one, and pasted code does not count toward either. Paid plans for teams are in development.
+<br><br>
+</details>
 
-**Which languages?** Python today. JavaScript and TypeScript are next. [Get told when they ship](https://cryptorot.tech).
+<details>
+<summary><b>Which languages?</b></summary>
+<br>
+Python today, with JavaScript and TypeScript next. <a href="https://cryptorot.tech">Leave your email</a> to hear when they ship.
+<br><br>
+</details>
 
-**Is it open source?** This repository holds the GitHub Action, the docs and the benchmark summary under the MIT license. The scanning engine runs as a hosted service.
+<details>
+<summary><b>Is it open source?</b></summary>
+<br>
+This repository holds the GitHub Action, the docs and the benchmark summary under the MIT license. The scanning engine runs as a hosted service.
+<br><br>
+</details>
 
-**Something is wrong.** [Report a false alarm](../../issues/new?template=false-alarm.yml) or [a missed finding](../../issues/new?template=missed.yml). Every report becomes a rule or a test.
+<details>
+<summary><b>It got something wrong</b></summary>
+<br>
+<a href="../../issues/new?template=false-alarm.yml">Report a false alarm</a> or <a href="../../issues/new?template=missed.yml">a missed finding</a>. Every report turns into a rule or a test.
+<br><br>
+</details>
+
+<br>
 
 ## Roadmap
 
-- [x] Python, with keys in use, DSA and HMAC (0.6)
-- [x] Pull request gate, SARIF, CBOM, federal inventory
+- [x] Python, with keys in use, DSA and HMAC
+- [x] Pull request gate, SARIF, CBOM and federal inventory
 - [x] MCP server for Claude
+- [x] Blind benchmark against Bandit and Semgrep
 - [ ] JavaScript and TypeScript
 - [ ] Java and Go
-- [ ] Auto-fix pull requests
+- [ ] Pull requests that apply the fix
 
-## Star history
+<br>
 
-<a href="https://star-history.com/#cryptorot/cryptorot&Date"><img src="https://api.star-history.com/svg?repos=cryptorot/cryptorot&type=Date" alt="Star history" width="100%"></a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/rule-dark.svg">
+  <img src="docs/img/rule-light.svg" alt="" width="100%">
+</picture>
 
-<p align="center"><sub>Built by rk · <a href="mailto:rot@cryptorot.tech">rot@cryptorot.tech</a> · <a href="https://cryptorot.tech">cryptorot.tech</a></sub></p>
+<p align="center"><sub>Built by rk &nbsp;·&nbsp; <a href="mailto:rot@cryptorot.tech">rot@cryptorot.tech</a> &nbsp;·&nbsp; <a href="https://cryptorot.tech">cryptorot.tech</a></sub></p>

@@ -9,8 +9,8 @@ ALGO = "md" + "5"
 API_KEY = "k3Jx9fQ2mZ7pLw4Tn8Bv"
 
 
-def fingerprint(data):
-    return h.new(ALGO, data).hexdigest()            # MD5, built from 2 strings
+def store_password(pw):
+    return h.new(ALGO, pw.encode()).hexdigest()     # MD5 password hash, built from 2 strings
 
 
 def seal(data):
