@@ -1,0 +1,16 @@
+name: Missed finding
+description: Weak or quantum-vulnerable crypto that CryptoRot did not report
+labels: [missed]
+body:
+  - type: textarea
+    id: code
+    attributes:
+      label: The code
+      render: python
+    validations:
+      required: true
+  - type: input
+    id: what
+    attributes:
+      label: What it should report
+      description: For example, RSA key loaded from a file

@@ -1,0 +1,19 @@
+name: False alarm
+description: CryptoRot flagged something that is not weak cryptography
+labels: [false-alarm]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Repository link and file:line, or paste the code below
+  - type: textarea
+    id: code
+    attributes:
+      label: The code
+      render: python
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it is not a real finding
+      description: For example, the MD5 only builds a cache key

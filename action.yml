@@ -1,0 +1,78 @@
+name: CryptoRot
+description: Find RSA, elliptic curves and broken crypto in Python. Block pull requests that add them, or report every finding to the Security tab.
+author: rk
+branding:
+  icon: lock
+  color: orange
+inputs:
+  mode:
+    description: "gate: comment on the pull request and fail it when it adds new weak or quantum-vulnerable crypto. sarif: upload every finding to the Security tab."
+    default: gate
+  fail-on:
+    description: Which findings fail the gate. Any of now, policy, quantum, comma separated.
+    default: now,policy,quantum
+  api-key:
+    description: Optional CryptoRot API key from cryptorot.tech/account. Without one the shared free limit applies.
+    default: ""
+  api-url:
+    description: CryptoRot service URL.
+    default: https://api.cryptorot.tech
+runs:
+  using: composite
+  steps:
+    - name: Collect changed lines
+      if: inputs.mode == 'gate' && github.event_name == 'pull_request'
+      shell: bash
+      env:
+        BASE: ${{ github.event.pull_request.base.sha }}
+      run: |
+        git diff -U0 --no-color "$BASE"...HEAD -- '*.py' | python3 -c '
+        import sys, json, re
+        out, f = {}, None
+        for l in sys.stdin:
+            if l.startswith("+++ "):
+                p = l[4:].strip()
+                f = None if p == "/dev/null" else (p[2:] if p.startswith("b/") else p)
+                if f: out.setdefault(f, [])
+            elif l.startswith("@@") and f:
+                m = re.search(r"\+(\d+)(?:,(\d+))?", l)
+                s, n = int(m.group(1)), int(m.group(2) or 1)
+                if n: out[f].append([s, s + n - 1])
+        json.dump(out, open(".cryptorot-changed.json", "w"))'
+    - name: Scan
+      shell: bash
+      env:
+        KEY: ${{ inputs.api-key }}
+        API: ${{ inputs.api-url }}
+        MODE: ${{ inputs.mode }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        REPO: ${{ github.repository }}
+        GH_TOKEN: ${{ github.token }}
+        PR: ${{ github.event.pull_request.number }}
+      run: |
+        if [ "$MODE" = "gate" ] && [ -f .cryptorot-changed.json ]; then
+          { git ls-files -z '*.py'; printf '.cryptorot-changed.json\0'; } | tar --null -czf "$RUNNER_TEMP/code.tgz" -T -
+          curl -sSf -o "$RUNNER_TEMP/gate.json" --data-binary @"$RUNNER_TEMP/code.tgz" \
+            -H 'content-type: application/gzip' ${KEY:+-H "authorization: Bearer $KEY"} \
+            "$API/ci?format=gate&name=$REPO&fail_on=$FAIL_ON" \
+            || { echo "::warning::CryptoRot could not run, this pull request is not blocked"; exit 0; }
+          jq -r .comment "$RUNNER_TEMP/gate.json" > "$RUNNER_TEMP/comment.md"
+          cat "$RUNNER_TEMP/comment.md" >> "$GITHUB_STEP_SUMMARY"
+          gh pr comment "$PR" --body-file "$RUNNER_TEMP/comment.md" --edit-last 2>/dev/null \
+            || gh pr comment "$PR" --body-file "$RUNNER_TEMP/comment.md" || true
+          if [ "$(jq -r .fail "$RUNNER_TEMP/gate.json")" = "true" ]; then
+            echo "::error::CryptoRot found new weak or quantum-vulnerable cryptography"; exit 1
+          fi
+        else
+          git ls-files -z '*.py' | tar --null -czf "$RUNNER_TEMP/code.tgz" -T -
+          curl -sSf -o cryptorot.sarif --data-binary @"$RUNNER_TEMP/code.tgz" \
+            -H 'content-type: application/gzip' ${KEY:+-H "authorization: Bearer $KEY"} \
+            "$API/ci?name=$REPO"
+          echo "CryptoRot: $(jq '.runs[0].results | length' cryptorot.sarif) findings" >> "$GITHUB_STEP_SUMMARY"
+        fi
+    - name: Upload to the Security tab
+      if: inputs.mode == 'sarif'
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: cryptorot.sarif
+        category: cryptorot

@@ -1,0 +1,13 @@
+name: Language request
+description: Ask for a language after Python
+labels: [language]
+body:
+  - type: dropdown
+    id: lang
+    attributes:
+      label: Language
+      options: [JavaScript or TypeScript, Java, Go, C#, Rust, Other]
+  - type: textarea
+    id: libs
+    attributes:
+      label: Crypto libraries you use
