@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://cryptorot.tech"><img alt="Try it" src="https://img.shields.io/badge/try_it-cryptorot.tech-ce461a?style=flat-square"></a>
-  <a href="https://cryptorot.tech/compare"><img alt="Benchmark" src="https://img.shields.io/badge/benchmark-423%2F423_real_lines-1f6353?style=flat-square"></a>
+  <a href="https://cryptorot.tech/compare"><img alt="Benchmark" src="https://img.shields.io/badge/benchmark-407%2F407_real_lines-1f6353?style=flat-square"></a>
   <a href="#no-ai-in-the-scanner"><img alt="No AI" src="https://img.shields.io/badge/AI_in_the_scanner-0-14161a?style=flat-square"></a>
   <a href="https://cryptorot.tech/nist-ir-8547"><img alt="NIST IR 8547" src="https://img.shields.io/badge/dated_against-NIST_IR_8547-966c1e?style=flat-square"></a>
   <img alt="Python" src="https://img.shields.io/badge/python-supported-3776ab?style=flat-square">
@@ -82,9 +82,9 @@ It understands `hashlib`, `hmac`, `cryptography`, PyCryptodome, `rsa`, `python-e
 
 ## Benchmark
 
-<p align="center"><img src="docs/img/benchmark.png" alt="Real weak-crypto lines found: CryptoRot 423, Semgrep 164, Bandit 159" width="100%"></p>
+<p align="center"><img src="docs/img/benchmark.png" alt="Real weak-crypto lines found in 100 projects: CryptoRot 407, Semgrep 171, Bandit 163" width="100%"></p>
 
-We scan real open-source projects at pinned commits, read every finding in the code they ship and mark it real or false alarm. In the latest round of 20 projects (ansible, salt, impacket, twisted, google-auth, synapse, electrum and more) CryptoRot found all 423 real weak-crypto lines at 85% precision. Bandit and Semgrep found most of the broken hashes and 2 of the 223 RSA, elliptic curve and DSA keys.
+We scan real open-source projects at pinned commits, read every finding in the code they ship and mark it real or false alarm. 160 projects so far. In the latest round of 100 (Sentry, Airflow, Home Assistant, aws-cli, azure-cli, django-allauth, sqlmap, calibre and more) CryptoRot found all 407 real weak-crypto lines. Bandit found 163 and Semgrep 171, and of the 166 RSA, elliptic curve and DSA lines they found 1 and 2. Precision was 61%: most false alarms are an MD5 or SHA-1 that only builds an ID, which Bandit and Semgrep flag too.
 
 Every project, commit, label and the reason for it is on [cryptorot.tech/compare](https://cryptorot.tech/compare).
 

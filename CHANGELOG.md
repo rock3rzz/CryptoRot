@@ -2,6 +2,34 @@
 
 What changed in CryptoRot, newest first. The scanner uses no AI: every change is a rule that was written and tested.
 
+## 0.6.1, 4 December 2026
+
+Benchmark round 4 on 100 more projects found two gaps: files written in Python 3.14 syntax were skipped, and constants that hold a name were read as hardcoded keys. 0.6.1 fixes both.
+
+|  | 0.6.0 | 0.6.1 |
+|---|---|---|
+| Files using the Python 3.14 except syntax, round 4 | 614 skipped and listed as blind spots | All read |
+| Hardcoded-key findings that were only a name, round 4 | 56 | 0, with no real key lost |
+| Round 3 precision | 85% | 88% |
+| Self-test | 93 planted mistakes, 0 missed | 94 planted mistakes, 0 missed |
+
+### Scanner
+
+- Python 3.14 lets an except clause list exceptions without brackets. Those files used to fail to parse. Home Assistant alone had 445 of them.
+- A constant whose value is a dotted, colon or dashed name, such as a cache key or a settings path, is no longer reported as a hardcoded key.
+- Celery style t/unit and t/integration folders count as tests. Example folders also include docs_src, samples, demo and tutorial.
+
+### Benchmark
+
+- Round 4: 100 projects in 8 groups, from web frameworks and login libraries to Sentry, Airflow, Home Assistant and calibre. 22.5 million lines and 679 findings in shipped code labelled: 407 real, 257 false alarms, 15 borderline. Precision 61%.
+- Bandit found 163 of the 407 real lines and Semgrep 171. On the 166 RSA, elliptic curve and DSA lines they found 1 and 2.
+- Most false alarms are an MD5 or SHA-1 that only builds an ID or a cache key. Bandit flagged 218 of those same lines and Semgrep 241. Telling those apart is the next piece of work.
+- Round 3 rescanned on 0.6.1: 498 findings, 423 real, 58 false alarms, 17 borderline.
+
+### Website
+
+- The Benchmark page lists every round in one table, and the Projects page lists all 160 projects with their counts.
+
 ## 0.6.0, 4 December 2026
 
 Benchmark round 3 on 20 apps and protocol libraries showed the scanner only saw keys being created. Real apps mostly load a key and use it, so 0.6 reads keys in use.
