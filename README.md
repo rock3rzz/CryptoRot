@@ -11,9 +11,9 @@
 
 <br>
 
-<img src="docs/img/terminal.svg" alt="CryptoRot scanning examples/weak_crypto.py: 7 findings, 3 broken today, 1 standards deadline and 3 quantum-vulnerable, each with a due year and a proof" width="100%">
+<a href="https://cryptorot.tech"><img src="docs/img/scan.svg" alt="examples/weak_crypto.py pasted into cryptorot.tech: 7 findings, 3 broken today, 1 standards deadline and 3 quantum-vulnerable, each with a due year and a proof" width="100%"></a>
 
-<p align="center"><sub>That is the scan of <a href="examples/weak_crypto.py">examples/weak_crypto.py</a>, where the MD5 hash on line 13 is built from 2 strings so grep and pattern tools never see it.</sub></p>
+<p align="center"><sub>That is <a href="examples/weak_crypto.py">examples/weak_crypto.py</a> pasted into cryptorot.tech. The MD5 hash on line 13 is built from 2 strings, so grep and pattern tools never see it.</sub></p>
 
 <br>
 
