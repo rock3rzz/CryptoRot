@@ -26,7 +26,7 @@ We ran CryptoRot, Bandit and Semgrep on 240 open-source Python projects, 42 mill
   <img src="docs/img/proof-light.svg" alt="556 RSA, elliptic curve and DSA keys found by CryptoRot against 5 for Bandit and 7 for Semgrep. On 40 held-out projects CryptoRot found 122 confirmed weak-crypto lines against 25 and 24, with 82% of its findings confirmed against 57% and 56%." width="100%">
 </picture>
 
-The last round was a blind test, with 40 projects picked after the rules were frozen. CryptoRot found 122 confirmed weak-crypto lines there, Semgrep 25 and Bandit 24, and neither of them caught a confirmed line that CryptoRot missed. Every project, commit and label, with the reason behind each one, is published at [cryptorot.tech/compare](https://cryptorot.tech/compare).
+The last round was a blind test, with 40 projects picked after the rules were frozen. CryptoRot found 122 confirmed weak-crypto lines there, Semgrep 25 and Bandit 24, and neither of them caught a confirmed line that CryptoRot missed. We also ran the 5 free post-quantum scanners we could install on the same projects. The best of them found 96. Between them they caught 5 lines CryptoRot 0.7.1 missed, and 0.7.2 catches all 5. Every project, commit and label, with the reason behind each one, is published at [cryptorot.tech/compare](https://cryptorot.tech/compare).
 
 <br>
 
