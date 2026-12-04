@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://cryptorot.tech"><img alt="Try it" src="https://img.shields.io/badge/try_it-cryptorot.tech-ce461a?style=flat-square"></a>
-  <a href="https://cryptorot.tech/compare"><img alt="Benchmark" src="https://img.shields.io/badge/benchmark-407%2F407_real_lines-1f6353?style=flat-square"></a>
+  <a href="https://cryptorot.tech/compare"><img alt="Benchmark" src="https://img.shields.io/badge/blind_test-CryptoRot_122_·_Bandit_24-1f6353?style=flat-square"></a>
   <a href="#no-ai-in-the-scanner"><img alt="No AI" src="https://img.shields.io/badge/AI_in_the_scanner-0-14161a?style=flat-square"></a>
   <a href="https://cryptorot.tech/nist-ir-8547"><img alt="NIST IR 8547" src="https://img.shields.io/badge/dated_against-NIST_IR_8547-966c1e?style=flat-square"></a>
   <img alt="Python" src="https://img.shields.io/badge/python-supported-3776ab?style=flat-square">
@@ -82,9 +82,9 @@ It understands `hashlib`, `hmac`, `cryptography`, PyCryptodome, `rsa`, `python-e
 
 ## Benchmark
 
-<p align="center"><img src="docs/img/benchmark.png" alt="Real weak-crypto lines found in 100 projects: CryptoRot 407, Semgrep 171, Bandit 163" width="100%"></p>
+<p align="center"><img src="docs/img/benchmark.png" alt="Blind test on 40 projects: CryptoRot 122 real weak-crypto lines, Semgrep 25, Bandit 24" width="100%"></p>
 
-We scan real open-source projects at pinned commits, read every finding in the code they ship and mark it real or false alarm. 160 projects so far. In the latest round of 100 (Sentry, Airflow, Home Assistant, aws-cli, azure-cli, django-allauth, sqlmap, calibre and more) CryptoRot found all 407 real weak-crypto lines. Bandit found 163 and Semgrep 171, and of the 166 RSA, elliptic curve and DSA lines they found 1 and 2. Precision was 61%: most false alarms are an MD5 or SHA-1 that only builds an ID, which Bandit and Semgrep flag too.
+240 open-source projects, 42 million lines, every finding read and labelled. For the blind test we picked 40 projects after the rules were locked: CryptoRot found 122 real weak-crypto lines, Bandit 24, Semgrep 25, and neither caught a single real line CryptoRot missed. 82% of CryptoRot's findings were real, against 56% and 57% for the other two. Across 200 projects CryptoRot found 556 RSA, elliptic curve and DSA keys. Bandit found 5. Semgrep found 7.
 
 Every project, commit, label and the reason for it is on [cryptorot.tech/compare](https://cryptorot.tech/compare).
 

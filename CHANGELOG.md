@@ -2,6 +2,36 @@
 
 What changed in CryptoRot, newest first. The scanner uses no AI: every change is a rule that was written and tested.
 
+## 0.7.0, 4 December 2026
+
+Round 4 scored 61% precision. Most false alarms were an MD5 or SHA-1 that only names a file, a cache entry or a record. 0.7 tells those apart, and on 40 projects picked after the rules were locked it scored 82% and missed nothing Bandit or Semgrep found.
+
+|  | 0.6.1 | 0.7 |
+|---|---|---|
+| Round 4 precision, 100 projects | 61% | 87% |
+| Round 3 precision, 20 projects | 88% | 95% |
+| Real lines lost across rounds 2 to 4 | – | 0 |
+| Round 6 precision, 40 projects the rules never saw | Not run | 82% |
+| Real lines Bandit or Semgrep caught that CryptoRot missed, round 6 | Not run | 0 |
+| Self-test | 94 planted mistakes, 0 missed | 97 planted mistakes, 0 missed, 13 clean controls passed |
+
+### Scanner
+
+- An MD5 or SHA-1 that only builds an ID, a cache key, a file name or a checksum is listed in the inventory and left out of the debt count. The proof trail says why.
+- The check is careful: anything secret going in, such as a password, token, salt or signing key, keeps the finding. So does a hash kept as raw bytes, which is what real cryptography consumes.
+- The WebSocket handshake hash, which RFC 6455 defines and which protects nothing, is no longer reported.
+- DES in ECB mode on one line is one finding now, the DES one.
+
+### Benchmark
+
+- Round 5: 40 projects including Superset, Streamlit, Gradio, MLflow, Prowler, Checkov and PGPy. 120 real lines, precision 83%. pypykatz computes Windows hashes with MD4 from the unicrypto library, which CryptoRot has no rule for yet: 4 lines Bandit found and we missed, listed on the Compare page.
+- Round 6, the blind test: 40 projects picked after 0.7 was locked, including pretix, Indico, Seahub, Keylime, Sigstore and LocalStack. 122 real lines. Bandit found 24, Semgrep 25. Precision 82%, against 56% and 57% for the other two on the same lines.
+- Across rounds 3 to 6 CryptoRot found 556 RSA, elliptic curve and DSA keys. Bandit found 5 and Semgrep 7.
+
+### Website
+
+- New Benchmark and Compare pages, built around the blind test.
+
 ## 0.6.1, 4 December 2026
 
 Benchmark round 4 on 100 more projects found two gaps: files written in Python 3.14 syntax were skipped, and constants that hold a name were read as hardcoded keys. 0.6.1 fixes both.
