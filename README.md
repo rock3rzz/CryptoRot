@@ -82,15 +82,15 @@ It understands `hashlib`, `hmac`, `cryptography`, PyCryptodome, `rsa`, `python-e
 
 ## Benchmark
 
-<p align="center"><img src="docs/img/benchmark.png" alt="Blind test on 40 projects: CryptoRot 122 real weak-crypto lines, Semgrep 25, Bandit 24" width="100%"></p>
+<p align="center"><img src="docs/img/benchmark.png" alt="Blind test on 40 projects: CryptoRot 122 confirmed weak-crypto lines, Semgrep 25, Bandit 24" width="100%"></p>
 
-240 open-source projects, 42 million lines, every finding read and labelled. For the blind test we picked 40 projects after the rules were locked: CryptoRot found 122 real weak-crypto lines, Bandit 24, Semgrep 25, and neither caught a single real line CryptoRot missed. 82% of CryptoRot's findings were real, against 56% and 57% for the other two. Across 200 projects CryptoRot found 556 RSA, elliptic curve and DSA keys. Bandit found 5. Semgrep found 7.
+240 open-source projects, 42 million lines, every finding read and labelled. For the blind test we picked 40 projects after the rules were locked: CryptoRot found 122 confirmed weak-crypto lines, Bandit 24, Semgrep 25, and neither caught a single confirmed line CryptoRot missed. 82% of CryptoRot's findings were confirmed, against 56% and 57% for the other two. Across 200 projects CryptoRot found 556 RSA, elliptic curve and DSA keys. Bandit found 5. Semgrep found 7.
 
 Every project, commit, label and the reason for it is on [cryptorot.tech/compare](https://cryptorot.tech/compare).
 
 ## No AI in the scanner
 
-CryptoRot is a rule engine. It parses your code and checks it against rules written from cited standards, so the same code always gets the same findings and every finding comes with the steps that produced it. A language model can invent a finding or skip a real one without saying so, and in an audit or a regulated codebase you cannot afford either. Your code is never sent to an AI provider.
+CryptoRot is a rule engine. It parses your code and checks it against rules written from cited standards, so the same code always gets the same findings and every finding comes with the steps that produced it. A language model can invent a finding or skip one that is there without saying so, and in an audit or a regulated codebase you cannot afford either. Your code is never sent to an AI provider.
 
 ## Every finding comes with
 
