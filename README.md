@@ -116,7 +116,7 @@ claude mcp add --transport http cryptorot https://api.cryptorot.tech/mcp
 |:--|--:|--:|--:|--:|--:|
 | 3 | 20 | 423 | 95% | 159 | 164 |
 | 4 | 100 | 407 | 87% | 163 | 171 |
-| 5 | 40 | 120 | 83% | 31 | 22 |
+| 5 | 40 | 125 | 84% | 32 | 22 |
 | **6, blind** | **40** | **122** | **82%** | **24** | **25** |
 
 Bandit and Semgrep columns count confirmed lines each tool found. Rounds 1 and 2 used earlier versions of the engine and are on the [compare page](https://cryptorot.tech/compare) with the rest.
@@ -142,7 +142,7 @@ Yes. You get 2 repository scans a day without an account and 5 with a free one, 
 <details>
 <summary><b>Which languages?</b></summary>
 <br>
-Python today, with JavaScript and TypeScript next. <a href="https://cryptorot.tech">Leave your email</a> to hear when they ship.
+Python today. Kotlin and Java come next, then TypeScript, JavaScript, Go, C, Swift and Rust, each with its own benchmark round before it ships. <a href="https://cryptorot.tech">Leave your email</a> to hear when they land.
 <br><br>
 </details>
 
@@ -168,8 +168,12 @@ This repository holds the GitHub Action, the docs and the benchmark summary unde
 - [x] Pull request gate, SARIF, CBOM and federal inventory
 - [x] MCP server for Claude
 - [x] Blind benchmark against Bandit and Semgrep
-- [ ] JavaScript and TypeScript
-- [ ] Java and Go
+- [ ] Kotlin and Java
+- [ ] TypeScript and JavaScript
+- [ ] Go
+- [ ] C and C++
+- [ ] Swift
+- [ ] Rust
 - [ ] Pull requests that apply the fix
 
 <br>
