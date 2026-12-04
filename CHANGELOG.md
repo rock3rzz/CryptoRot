@@ -18,7 +18,7 @@ Round 4 scored 61% precision. Most false alarms were an MD5 or SHA-1 that only n
 ### Scanner
 
 - An MD5 or SHA-1 that only builds an ID, a cache key, a file name or a checksum is listed in the inventory and left out of the debt count. The proof trail says why.
-- The check is careful: anything secret going in, such as a password, token, salt or signing key, keeps the finding. So does a hash kept as raw bytes, which is what real cryptography consumes.
+- Anything secret going into the hash, such as a password, token, salt or signing key, keeps the finding, and so does a hash kept as raw bytes, the form real cryptography uses.
 - The WebSocket handshake hash, which RFC 6455 defines and which protects nothing, is no longer reported.
 - DES in ECB mode on one line is one finding now, the DES one.
 
